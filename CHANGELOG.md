@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documented the `reboot-notification-policy` option in the Livepatch Client configuration options.
 - Added a "Livepatch reboot recommendation" section to the "When to reboot" explanation.
 - Noted in the CVE service deployment guide that both `lp.cve-lookup.enabled` and `lp.cve-sync.enabled` are required for clients to receive kernel upgrade information, and linked to the new explanation.
+- Switched the documentation theme from `canonical-sphinx` to Ulwazi, removed the custom `_templates/header.html` and `_templates/footer.html`, added the `sphinx-modern-pdf-style` extension, and dropped the unused `rst2html` and redundant `sphinx-notfound-page` dependencies (Ulwazi bundles and configures it).
+- Set the documentation license to Apache-2.0, added the Mattermost channel and Canonical banner links, and replaced the template `llms.txt` description with a Livepatch one.
+- Hid the cookie manager element in pa11y accessibility checks.
+
+### Fixed
+
+- Corrected the `server.concurrency-limit` and `server.burst-limit` descriptions and defaults (200/500 for snap, 1000/1000 for charm deployments) in the server configuration reference, hardening guide, and charm migration guides, and added snap commands for setting them.
 
 ## [1.0.0] - 2026-06-18
 

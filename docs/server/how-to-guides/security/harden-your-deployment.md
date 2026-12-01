@@ -119,14 +119,23 @@ For snap deployments, ensure that the configuration file (typically at `$SNAP_CO
 
 The HTTP governor protects the server from overload. Configure appropriate limits for the deployment:
 
-* `server.concurrency-limit` (default: 1000): Maximum number of requests processed simultaneously.
-* `server.burst-limit` (default: 500): Maximum number of concurrently incoming requests. Requests exceeding this are queued up to `concurrency-limit - burst-limit` (default: 500), and rejected beyond that.
+* `server.concurrency-limit` (default: 200 for snap, 1000 for charm deployments): Maximum number of requests processed simultaneously.
+* `server.burst-limit` (default: 500 for snap, 1000 for charm deployments): Maximum number of requests either being processed or waiting to be processed. Requests beyond `concurrency-limit` are queued up to `burst-limit - concurrency-limit`, and rejected with HTTP 503 beyond that.
+
+With the snap defaults, up to 300 requests are queued. With the charm defaults, both limits are equal, so no requests are queued: requests beyond 1000 are rejected immediately. To allow queueing, set `burst-limit` higher than `concurrency-limit`.
+
+For snap deployments:
+
+```shell
+sudo snap set canonical-livepatch-server lp.server.concurrency-limit=200
+sudo snap set canonical-livepatch-server lp.server.burst-limit=500
+```
 
 For charm deployments:
 
 ```shell
 juju config canonical-livepatch-server-k8s server.concurrency-limit=1000
-juju config canonical-livepatch-server-k8s server.burst-limit=500
+juju config canonical-livepatch-server-k8s server.burst-limit=1000
 ```
 
 These values should be tuned based on the expected load and available resources.

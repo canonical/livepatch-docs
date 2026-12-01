@@ -4,6 +4,7 @@
       "--no-sandbox"
     ]
   },
+  "hideElements": ".js-revoke-cookie-manager",
   "reporter": "cli",
   "standard": "WCAG2AA"
 }

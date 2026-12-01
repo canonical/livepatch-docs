@@ -59,8 +59,8 @@ The following sections describe the available configuration values.
 | `server.redirect_downloads` | Whether to redirect patch download requests to the URL specified in `server.url-template`. | `bool` |
 | `server.url-template` | Template URL for redirecting clients for patch downloads. Example: `https://my-file-server.com/{filename}`. | `string` |
 | `server.server-address` | Listen address for the server. | `url` |
-| `server.concurrency-limit` | Maximum number of API requests to serve concurrently. | `integer` |
-| `server.burst-limit` | Queue limit. Approximately equals `concurrency-limit`. | `integer` |
+| `server.concurrency-limit` | Maximum number of API requests to serve concurrently. Defaults to 200 for snap and 1000 for charm deployments. | `integer` |
+| `server.burst-limit` | Maximum number of API requests being served or queued. Requests beyond `concurrency-limit` are queued up to `burst-limit - concurrency-limit`, and rejected beyond that. Defaults to 500 for snap and 1000 for charm deployments. | `integer` |
 | `server.is-leader` | In multi-server deployments, determines whether this unit is the leader. Not available for charmed deployments. | `bool` |
 | `server.is-hosted` | Enable configuration blocks specific to Canonical's hosted Livepatch configuration. | `bool` |
 

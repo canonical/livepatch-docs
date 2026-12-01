@@ -11,9 +11,9 @@ import textwrap
 # A complete list of built-in Sphinx configuration values:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 #
-# The Sphinx Stack uses the Canonical Sphinx theme to keep all documentation consistent
+# The Sphinx Stack uses the Ulwazi theme to keep all documentation consistent
 # and on brand:
-# https://github.com/canonical/canonical-sphinx
+# https://documentation.ubuntu.com/ulwazi/
 
 #######################
 # Project information #
@@ -21,17 +21,17 @@ import textwrap
 
 # Project name
 # TODO: Update with the official name of your project or product (e.g., "Ubuntu Server")
-project = "Livepatch"
+project = "Livepatch documentation"
 
 # Author name; used in the default copyright statement in the page footer
 author = "Canonical Ltd."
 
 # The year in the copyright statement
-copyright = "%s CC-BY-SA" % (datetime.date.today().year)
+copyright = f"{datetime.date.today().year}"
 
 # Sidebar documentation title
 # To disable the title, set it to an empty string.
-html_title = project + " documentation"
+html_title = project
 
 # Documentation website URL
 ogp_site_url = f"https://ubuntu.com/security/livepatch/docs/"
@@ -46,67 +46,37 @@ ogp_image = "https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"
 
 # Product favicon; shown in bookmarks, browser tabs, etc.
 # TODO: To customise the favicon, uncomment and update the next line.
-# html_favicon = ".sphinx/_static/favicon.png"
+# html_favicon = "_static/favicon.png"
 
 # Dictionary of values to pass into the Sphinx context for all pages:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_context
 html_context = {
-    # Product page URL; can be different from product docs URL
-    # TODO: Change to your product website URL, dropping the 'https://' prefix (e.g.,
-    #       'ubuntu.com/lxd'). If there's no such website, remove the {{ product_page }}
-    #       link from the _templates/header.html file.
-    "product_page": "ubuntu.com/security/livepatch",
-    # Product tag image; the orange part of your logo, shown in the page header
-    # TODO: To add a tag image, uncomment and update as needed.
-    # 'product_tag': '_static/tag.png',
     # Your Discourse instance URL
-    # TODO: Change to your Discourse instance URL or leave empty.
     "discourse": "https://discourse.ubuntu.com/c/project/livepatch/82",
     # Your Mattermost channel URL
-    # TODO: Change to your Mattermost channel URL or leave empty.
-    "mattermost": "",
+    "mattermost": "https://chat.canonical.com/canonical/channels/livepatch",
     # Your Matrix channel URL
-    # TODO: Change to your Matrix channel URL or leave empty.
     "matrix": "",
-    # Your documentation GitHub repository URL If set, links for viewing the
-    # documentation source files and creating GitHub issues are added at the bottom of
-    # each page.
-    # TODO: Change to your documentation GitHub repository URL or leave empty.
+    # Your documentation GitHub repository URL
     "github_url": "https://github.com/canonical/livepatch-docs",
-    # Docs branch in the repo; used in links for viewing the source files
-    "repo_default_branch": "main",
-    # Docs location in the repo; used in links for viewing the source files
-    "repo_folder": "/docs/",
-    # TODO: To enable or disable the Previous / Next buttons at the bottom of pages
-    # Valid options: none, prev, next, both
-    # "sequential_nav": "",
-    # TODO: To enable listing contributors on individual pages, set to True
-    "display_contributors": False,
-    # Required for feedback button
-    "github_issues": "enabled",
+    # Enables the feedback button
+    "feedback": True,
+    # Parent product page shown in the banner
+    "logo_title": "Canonical",
+    "logo_link_URL": "https://canonical.com",
+    "logo_img_URL": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
     # Passes the top-level 'author' value to the theme
     "author": author,
     # Documentation license information
     "license": {
-        # TODO: Specify your project's license.
-        # For the name, we recommend using the standard shorthand identifier from
-        # https://spdx.org/licenses
-        "name": "",
-        # TODO: Link directly to your project's license statement.
-        "url": "",
+        "name": "Apache-2.0",
+        "url": "https://github.com/canonical/livepatch-docs/blob/main/LICENSE",
     },
 }
 
-# TODO: To enable the edit button on pages, uncomment and change the link to a
-# public repository on GitHub or Launchpad. Any of the following link domains
-# are accepted:
-# - https://github.com/example-org/example"
-# - https://launchpad.net/example
-# - https://git.launchpad.net/example
-#
-# html_theme_options = {
-# 'source_edit_link': 'https://github.com/canonical/sphinx-stack',
-# }
+html_theme = "ulwazi"
+
+set_modern_pdf_config = True
 
 # Project slug
 # TODO: If your documentation is hosted on https://documentation.ubuntu.com/,
@@ -137,12 +107,11 @@ sitemap_excludes = [
     "search/",
 ]
 
-################################
-# Template and asset locations #
-################################
+##################
+# Asset location #
+##################
 
 html_static_path = ["_static"]
-templates_path = ["_templates"]
 
 #############
 # Redirects #
@@ -166,12 +135,10 @@ rediraffe_dir_only = True
 
 # This description is included in llms.txt to provide some initial context for your
 # product docs.
-# TODO: Add a description in the form "This is the documentation for <product name>,
-# <first sentence of home page>".
 llms_txt_description = textwrap.dedent(
     """\
-    This is the documentation for the Sphinx Stack, a template repository that helps you
-    set up, build, and publish Sphinx documentation.
+    This is the documentation for Canonical Livepatch, which patches high and critical
+    Linux kernel vulnerabilities without requiring a system reboot.
     """
 )
 
@@ -223,8 +190,9 @@ myst_heading_anchors = 3
 # Custom Sphinx extensions; see
 # https://www.sphinx-doc.org/en/master/usage/extensions/index.html
 extensions = [
-    "canonical_sphinx",
-    "notfound.extension",
+    "ulwazi",
+    "myst_parser",
+    "sphinx_modern_pdf_style",
     "sphinx_design",
     "sphinx_rerediraffe",
     "sphinx_reredirects",
@@ -266,10 +234,6 @@ html_js_files = [
 # Appends extra markup to the end of every document written in reST
 # rst_epilog = """
 # """
-
-# Feedback button at the top; enabled by default
-# TODO: Disable the button if your project is unsuitable for public feedback.
-# disable_feedback_button = True
 
 # Your manpage URL
 # TODO: To enable manpage links, uncomment and replace {codename} with required
