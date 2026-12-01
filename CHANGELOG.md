@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Noted in the CVE service deployment guide that both `lp.cve-lookup.enabled` and `lp.cve-sync.enabled` are required for clients to receive kernel upgrade information, and linked to the new explanation.
 - Switched the documentation theme from `canonical-sphinx` to Ulwazi, removed the custom `_templates/header.html` and `_templates/footer.html`, added the `sphinx-modern-pdf-style` extension, and dropped the unused `rst2html` and redundant `sphinx-notfound-page` dependencies (Ulwazi bundles and configures it).
 - Set the documentation license to Apache-2.0 and Canonical banner links, and replaced the template `llms.txt` description with a Livepatch one.
-- Hid the cookie manager element in pa11y accessibility checks.
+- Hid the cookie manager and enavigaion close elements and block external requests in pa11y accessibility checks.
 
 ### Fixed
 

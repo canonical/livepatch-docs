@@ -1,10 +1,15 @@
 {
+  "_comments": {
+    "--host-resolver-rules": "Block external requests (assets.ubuntu.com, GTM) to avoid navigation timeout",
+    "hideElements": "https://github.com/canonical/ulwazi/issues/235"
+  },
   "chromeLaunchConfig": {
     "args": [
-      "--no-sandbox"
+      "--no-sandbox",
+      "--host-resolver-rules=MAP * ~NOTFOUND"
     ]
   },
-  "hideElements": ".js-revoke-cookie-manager", "_comment": "https://github.com/canonical/ulwazi/issues/235",
+  "hideElements": ".js-revoke-cookie-manager, .p-navigation__toggle--close",
   "reporter": "cli",
   "standard": "WCAG2AA"
 }
