@@ -4,7 +4,7 @@
       "--no-sandbox"
     ]
   },
-  "hideElements": ".js-revoke-cookie-manager",
+  "hideElements": ".js-revoke-cookie-manager", "_comment": "https://github.com/canonical/ulwazi/issues/235",
   "reporter": "cli",
   "standard": "WCAG2AA"
 }

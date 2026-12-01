@@ -78,7 +78,7 @@ result:
       patch-sync.interval: 1h
       patch-sync.send-machine-reports: false
       patch-sync.upstream-url: https://livepatch.canonical.com
-      server.burst-limit: 1000
+      server.burst-limit: 500
       server.concurrency-limit: 50
       server.log-level: warn
       server.url-template: <your url template>

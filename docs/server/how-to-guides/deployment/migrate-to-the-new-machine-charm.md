@@ -122,7 +122,7 @@ Both actions return YAML nested under the actual destination application name. N
 canonical-livepatch:
   patch-storage.type: postgres
   patch-sync.enabled: true
-  server.burst-limit: 1000
+  server.burst-limit: 500
 ```
 
 Review every removed and unrecognized key; Juju may render those lists as strings. Reactive migration removes options such as `psql_dbname` and `psql_roles`. Unrecognized `filestore_path` or `port` may need manual translation to `patch-storage.filesystem-path` or `server.server-address`. Resolve removed SSO, cloud-delay, and event-bus features rather than silently discarding them. Compare the result with `new-options.json` before applying it.
