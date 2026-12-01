@@ -54,7 +54,7 @@ html_context = {
     # Your Discourse instance URL
     "discourse": "https://discourse.ubuntu.com/c/project/livepatch/82",
     # Your Mattermost channel URL
-    "mattermost": "https://chat.canonical.com/canonical/channels/livepatch",
+    "mattermost": "",
     # Your Matrix channel URL
     "matrix": "",
     # Your documentation GitHub repository URL

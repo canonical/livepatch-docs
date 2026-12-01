@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Corrected the `server.concurrency-limit` and `server.burst-limit` descriptions and defaults (200/500 for snap, 1000/1000 for charm deployments) in the server configuration reference, hardening guide, and charm migration guides, and added snap commands for setting them.
+- Corrected the `server.concurrency-limit` and `server.burst-limit` descriptions and defaults (200/500 for snap, 1000/1000 for charm deployments) in the server configuration reference and hardening guide, and added snap commands for setting them.
 
 ## [1.0.0] - 2026-06-18
 
