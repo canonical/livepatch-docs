@@ -5,6 +5,7 @@
 # Sphinx
 _dev/warnings.txt
 _dev/.wordlist.dic
+_dev/NEWFILES.txt
 _dev/.doctrees/
 _dev/update/
 _dev/node_modules/

@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added security guides for server updates and support, secure configuration and resets, service integrations, and data-at-rest management.
 - Added a logging schema reference covering structured log fields and security-event identifiers.
 - Added a server security architecture diagram.
+- Added the Canonical cookie consent banner, so the "Manage your tracker settings" footer link opens the tracker settings.
 
 ### Changed
 
@@ -34,6 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added administrator-tool vulnerability reporting guidance.
 - Updated migration guides to retrieve credentials through Juju secrets and clarify which model to use for commands.
 - Configured canonical documentation URLs, sitemap generation, and link rewriting for Read the Docs hosting under `ubuntu.com/security/livepatch/docs/`.
+- Switched the documentation theme from `canonical-sphinx` to Ulwazi, removed the custom `_templates/header.html` and `_templates/footer.html`, added the `sphinx-modern-pdf-style` extension, and dropped the unused `rst2html` and redundant `sphinx-notfound-page` dependencies (Ulwazi bundles and configures it).
+- Set the documentation license to Apache-2.0 and Canonical banner links, and replaced the template `llms.txt` description with a Livepatch one.
+- Hid the cookie manager and navigaion close elements and block external requests in pa11y accessibility checks.
 
 ### Fixed
 
@@ -41,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replaced broken kernel documentation, automatic update, and other documentation links.
 - Added redirects for legacy supported-kernel, on-premises, and live patching explanation URLs.
 - Excluded generated documentation build files from Markdown linting.
+- Corrected the `server.concurrency-limit` and `server.burst-limit` descriptions and defaults (200/500 for snap, 1000/1000 for charm deployments) in the server configuration reference and hardening guide, and added snap commands for setting them.
 
 ## [1.0.0] - 2026-06-18
 
