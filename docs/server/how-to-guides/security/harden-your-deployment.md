@@ -73,7 +73,7 @@ juju config livepatch --reset auth.basic.users
 
 | Deployment | `server.concurrency-limit` | `server.burst-limit` | Effect |
 | ---------- | -------------------------- | -------------------- | ------ |
-| Machine and Kubernetes charms | 1000 | 500 | No queue. Requests over 1000 are rejected immediately. |
+| Machine and Kubernetes charms | 1000 | 1000 | No queue. Requests over 1000 are rejected immediately. |
 | Standalone snap | 200 | 500 | Up to 300 requests queue. |
 
 Tune the values for your workload and resources, and monitor HTTP 503 responses using [logging and monitoring](/server/how-to-guides/operations/configure-logging-and-monitoring.md). These are concurrency limits, not rate limits. Configure connection limits, rate limits, and timeouts at your ingress or reverse proxy as well. For example, to process up to 200 requests and queue up to 300 more on either charm:
