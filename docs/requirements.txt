@@ -30,4 +30,5 @@ sphinx-sitemap~=2.9
 sphinx-llm~=0.4
 
 # Vale dependencies
+docutils
 vale~=3.13
