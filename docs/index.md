@@ -12,7 +12,6 @@ myst:
 
 ```{toctree}
 :hidden:
-:maxdepth: 2
 
 self
 Client <client/index.md>
@@ -21,7 +20,6 @@ Server <server/index.md>
 
 ```{toctree}
 :hidden:
-:maxdepth: 2
 
 Release Notes <release-notes/index.md>
 Contribute <contribute/index.md>
