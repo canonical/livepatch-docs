@@ -1,20 +1,27 @@
 # Leave a blank line at the end of this file to support concatenation
 ABIs
 addons
+affordance
 affordances
 airgapped
 Airgapped
+anonymized
 autoscaling
 Autoscaling
 aws
+authorizers
 backend
 backends
+backoff
 backport
 bcrypt
+systemd
+unhold
 blocklisted
 blocklisting
 boolean
 bugfixes
+burstable
 Canonical('s)?
 Charmcraft
 charmstore
@@ -28,10 +35,13 @@ Diátaxis
 docstrings?
 downloader
 Downloader
+downscoped
+downscoping
 dvipng
 enablement
 Enablement
 Entra
+enums
 eTags
 filepath
 firewalled
@@ -80,8 +90,10 @@ minio
 mitigations
 Multipass
 MyST
+noninteractive
 npm
 Numpy
+OAuth
 oem
 OCI
 Open Graph
@@ -89,6 +101,7 @@ openapi
 otf
 patchstore
 PDF
+permissionless
 plaintext
 plantuml
 PNG
@@ -97,7 +110,11 @@ PPAs
 PR
 PRs
 preconfigured
+presigned
+Presigned
 proxying
+pseudonymization
+pseudonymized
 Pygments
 pymarkdown
 pymarkdownlnt
@@ -139,9 +156,11 @@ TOC
 toctree
 triages
 txt
+uploader
 ulwazi
 unapplied
 uncomment(ing)?
+unencoded
 unmount(s)?
 unpatchable
 unpatched
@@ -167,3 +186,5 @@ xml
 yaml
 YouTube
 yq
+Severities
+Livepatches

@@ -78,10 +78,10 @@ The output should indicate the token has been successfully acquired:
 After that, set the `url_template` setting as follows:
 
 ```
-juju config livepatch url_template="http://10.94.227.82/v1/patches/{filename}"
+juju config livepatch url_template="http://<server-ip>/v1/patches/{filename}"
 ```
 
-The `url_template` specifies the URL where patch files can be downloaded by Livepatch Client agents. The URL template should be of the form `http(s)://{HOSTNAME}/v1/patches/{filename}`. The hostname is the only part that needs to be changed. The hostname can be the IP address of the HAProxy unit. If a DNS hostname is configured for the HAProxy IP address, that can also be used.
+The `url_template` specifies the URL where patch files can be downloaded by Livepatch Client agents. Replace `<server-ip>` with the IP address of the HAProxy unit, or a DNS hostname configured for it. Keep `/v1/patches/{filename}` literal.
 
 #### Deploy with a config overlay (optional)
 
@@ -127,9 +127,7 @@ See the [Administration Tool guide](/server/how-to-guides/security/setup-adminis
 Once this has been done, the Livepatch admin tool can be used to authenticate:
 
 ```
-export LIVEPATCH_URL=http(s)://{haproxy url}
-
-livepatch-admin login -a [username:password]
+sudo livepatch-admin --url http(s)://{haproxy url} login -a [username:password]
 ```
 
 ### 5. Download patches
@@ -139,7 +137,7 @@ The final step before attaching client machines to the server is to download pat
 To download patches, run:
 
 ```
-livepatch-admin sync trigger --wait
+sudo livepatch-admin sync trigger --wait
 ```
 
 ## Enable machine status reporting
