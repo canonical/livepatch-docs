@@ -1,14 +1,34 @@
 ---
 myst:
   html_meta:
-    description: "Release notes for the Canonical Livepatch Server K8s charm. Find new features, bug fixes, and changes for each server release."
+    description: "Release notes for Canonical Livepatch Server, including new features, bug fixes, and changes for machine and Kubernetes deployments."
 ---
 
 (release-notes-server)=
 
 # Livepatch Server release notes
 
-The [Livepatch Server K8s charm](https://charmhub.io/canonical-livepatch-server-k8s) is the recommended method for deploying the Livepatch Server on Kubernetes. The charm configures and runs the Livepatch Server, which serves live kernel patches and associated metadata to clients. Use the `latest/stable` channel charm for production environments.
+Deploy Livepatch Server with the [machine charm](https://charmhub.io/canonical-livepatch-server) on machines or the [Kubernetes charm](https://charmhub.io/canonical-livepatch-server-k8s) on Kubernetes. Use the `latest/stable` channel for production deployments.
+
+## v2.7.2
+
+### Updates
+
+- Updated Go to 1.27.4 and refreshed server dependencies.
+
+## v2.7.1
+
+### Bug fixes
+
+- Fixed `livepatch-admin patch download` to count downloaded and failed patch files rather than patch versions. With `--metadata-only`, the output now labels the version count `PatchVersions` instead of `Patches` and omits the patch directory.
+
+## v2.7.0
+
+### New features
+
+- Added patch upload endpoints and `livepatch-admin` commands for listing, downloading, and uploading patches for [offline patch distribution](/server/how-to-guides/patch-management/distribute-patches-offline.md).
+- Added the `livepatch-token` and `home` interfaces to the Livepatch Server administration snap.
+- The CVE endpoint now reports CVE severity and which vulnerabilities the next boot kernel fixes. The Livepatch Client uses this information to make [kernel upgrade recommendations](/client/explanation/architecture/how-kernel-upgrade-recommendations-work.md).
 
 ## v2.6.0
 
