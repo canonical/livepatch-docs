@@ -8,9 +8,13 @@ myst:
 
 # Livepatch Client security lifecycle
 
-The Livepatch Client is released as a snap. Releases are issued on an ad-hoc basis as features and bug fixes are implemented. When a security vulnerability is detected in an upstream dependency, a best-effort attempt is made to upgrade the dependency to the latest version that resolves the vulnerability. This security fix is then included in the next ad-hoc release.
+The Livepatch Client is released as a snap (`canonical-livepatch`). Releases are issued on an ad-hoc basis as features and bug fixes are implemented. When a security vulnerability is detected in an upstream dependency, a best-effort attempt is made to upgrade the dependency to the latest version that resolves the vulnerability, and the fix is included in the next ad-hoc release.
 
 It is recommended to install the [canonical-livepatch snap](https://snapcraft.io/canonical-livepatch) from the `latest/stable` channel in the Snap Store. This channel provides the latest stable version of the snap, including all recent stable security updates.
+
+## Supported versions and end of life
+
+The Livepatch Client does not follow a fixed end-of-life (EOL) schedule for older versions. Only the latest release published to the `latest/stable` channel in the Snap Store is actively supported with security updates.
 
 ## Security updates
 

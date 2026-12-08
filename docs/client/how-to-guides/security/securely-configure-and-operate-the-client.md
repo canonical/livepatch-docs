@@ -1,15 +1,53 @@
 ---
 myst:
   html_meta:
-    description: "How to securely configure and operate the client with Livepatch Client."
+    description: "Pre-deployment checklist, initial secure configuration, hardening guidelines, operational best practices, and steps to reset the Livepatch Client."
 ---
 
 
 (client-how-to-guides-how-to-securely-configure-and-operate-the-livepatch-client)=
 
-# How to securely configure and operate the Livepatch Client
+# How to harden and securely operate the Livepatch Client
 
-The Livepatch Client is available for use as a confined snap, and therefore only has access to the specific interfaces defined for it. This massively reduces the attack vector, in the case that the Livepatch Client is compromised. However, administrators of the Livepatch Client snap must still ensure that the recommended security practices are followed, to maintain the security of the snap in their environments.
+The Livepatch Client runs inside a strictly confined snap (`canonical-livepatch`), which limits its host access to the specific interfaces defined in its snap manifest. This guide covers the pre-deployment checklist, initial secure configuration, hardening and operational practices, and resetting configuration to defaults.
+
+## Pre-deployment checklist
+
+Before enabling the Livepatch Client on a machine, verify the following:
+
+- **Snap channel**: The `canonical-livepatch` snap is installed from the [latest/stable channel](https://snapcraft.io/canonical-livepatch). See [Use the latest version](#use-the-latest-version).
+- **Network access**: Outbound HTTPS (port `443`) is permitted to `livepatch.canonical.com` and `livepatch-files.canonical.com` (and `contracts.canonical.com` for the `pro` client if using Ubuntu Pro), or to your on-premises Livepatch Server over HTTPS. See [Livepatch Client firewall configuration](/client/reference/networking/network-requirements.md).
+- **On-premises TLS**: If connecting to an on-premises Livepatch Server, TLS termination is configured on the server frontend and you have its PEM-encoded CA certificate chain ready.
+- **Host access controls**: Privileged (`root`/`sudo`) access to the host is restricted, and full-disk encryption is enabled if local data-at-rest protection is required.
+
+## Apply the initial configuration
+
+1. If using an on-premises Livepatch Server with TLS, configure `remote-server`, `ca-certs`, and `tls-patch-download=true` (the default) **before** enabling the client:
+
+   ```shell
+   sudo canonical-livepatch config remote-server=https://livepatch.example.com
+   sudo canonical-livepatch config ca-certs=@stdin < ca-chain.pem
+   sudo canonical-livepatch config tls-patch-download=true
+   ```
+
+2. Enable the Livepatch Client using Ubuntu Pro or a standalone authorization token:
+
+   ```shell
+   sudo pro attach <PRO_TOKEN>
+   ```
+
+   Or, for standalone/on-premises deployments via `canonical-livepatch enable`:
+
+   ```shell
+   sudo canonical-livepatch enable <TOKEN>
+   ```
+
+3. Verify the active configuration and client status:
+
+   ```shell
+   canonical-livepatch config
+   canonical-livepatch status
+   ```
 
 ## Use the latest version
 
@@ -26,25 +64,30 @@ snap info canonical-livepatch | yq '.channels.latest/stable' | awk '{print $1}'
 snap info canonical-livepatch | yq '.installed' | awk '{print $1}'
 ```
 
-If the versions do not match, update the Livepatch Client snap to the latest version by running the following command:
+If the versions do not match, update the Livepatch Client snap to the latest version:
 
-```
+```shell
 sudo snap refresh canonical-livepatch --channel=latest/stable
 ```
 
-## Encrypt the connection between the client and the server
+## Enforce TLS for server and patch connections
 
-The default configuration of the Livepatch Client uses the Canonical-hosted Livepatch Server as the remote server, with no additional CA certificates or proxy configurations enabled. Using the default configuration ensures that the data is always encrypted in transit, as the Livepatch Client uses TLS (minimum v1.2) with server-side authentication while communicating with the Canonical-hosted Livepatch Server.
+- **Canonical hosted service**: Connects to `https://livepatch.canonical.com` over TLS 1.2 or higher by default.
+- **On-premises Livepatch Server**: Always configure `remote-server` with an `https://` URL and supply your internal CA chain with `ca-certs`, as shown in [Apply the initial configuration](#apply-the-initial-configuration).
 
-However, for on-premises Livepatch Server deployments, TLS can be forgone while communicating with the Livepatch Server, as there is no strict TLS enforcement at the client side. It is strongly recommended to enable TLS for communication between the client and the on-premises Livepatch Servers, to prevent attacks from malicious actors. The Livepatch Client supports using TLS for such communications, by providing a way to configure additional CA certificates and route traffic through proxies. See the how-to guides on [configuring the client for TLS with custom certificates](/server/how-to-guides/security/setup-tls.md#configure-the-livepatch-client-with-tls) and [configuring the client to use proxies](/client/how-to-guides/configuration/configure-proxy.md).
+- **Patch downloads**: Keep `tls-patch-download` set to `true` (the default). Setting `tls-patch-download=false` permits unencrypted HTTP patch downloads from on-premises servers, exposing patch transfers to network interception.
 
-It is also recommended to enforce TLS for patch downloads, when using an on-premises deployment of the Livepatch Server, by setting the `tls-patch-download` configuration option to `true`.
+## Protect tokens, configuration, and privileged access
 
-## Maintain strict privileged access
+- **Restrict `root` access**: Only `root` can modify configuration, trigger `enable`/`disable`/`refresh`, read `$SNAP_COMMON/livepatch-token/machine-token` (`0600`), or run `sudo canonical-livepatch status --show-secrets`.
+- **Do not put credentials in proxy URLs**: By design, `$SNAP_COMMON/config`, status files (`0644`), and the public Unix socket (`$SNAP_DATA/livepatchd.sock`, `0666`) are readable by non-root local users so they can check Livepatch status and non-secret configuration. Never embed usernames or passwords in `http-proxy` or `https-proxy` URLs on multi-user systems.
+- **Protect attach tokens**: Avoid leaving attach tokens in shell history (`HISTCONTROL=ignorespace` or non-interactive provisioning) and restrict access to cloud-init user-data containing tokens.
+- **Encrypt data at rest**: The client does not encrypt `$SNAP_COMMON` or `$SNAP_DATA`. Use host-level full-disk encryption (such as LUKS).
 
-The Livepatch Client snap does not encrypt its data at rest. However, all client-specific data is stored in the [$SNAP_COMMON](https://snapcraft.io/docs/reference/development/environment-variables/#snap-common) and [$SNAP_DATA](https://snapcraft.io/docs/reference/development/environment-variables/#snap-data) directories. For further information, see the [security overview for snaps](https://snapcraft.io/docs/explanation/security/security-policies/#security-overview) and the documentation on [data locations used by snaps](https://snapcraft.io/docs/reference/administration/data-locations/#data-locations).
+## Maintain timely patching and reboot awareness
 
-By default, the Livepatch Client runs as a privileged daemon process and stores all necessary data in these directories. The stored data can only be accessed by the root user for reads and writes. Therefore, maintaining strict privileged access controls on machines running the Livepatch Client snap is essential to preventing unauthorized access of the snap data.
+- **Keep automatic checks enabled**: Keep `check-interval` at `60` minutes (or higher if required); setting `check-interval=0` disables automatic checks and leaves the running kernel unpatched until a manual `sudo canonical-livepatch refresh`.
+- **Assess `patch-delay` and `cutoff-date`**: Using `patch-delay` or `cutoff-date` delays or blocks newer patches, extending CVE exposure.
 
 ## Configure the Livepatch Client
 
