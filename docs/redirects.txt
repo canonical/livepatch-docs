@@ -45,6 +45,7 @@
 "client/reference/patch-lifecycle.md" "client/explanation/patches/patch-lifecycle.md"
 "client/reference/patch-security.md" "client/reference/security/cryptography-and-patch-security.md"
 "client/reference/patches/patch-security.md" "client/reference/security/cryptography-and-patch-security.md"
+"client/reference/patches/index.md" "client/reference/security/index.md"
 "client/reference/configuration-options.md" "client/reference/platform/configuration-options.md"
 "client/reference/supported-kernels.md" "client/reference/platform/supported-kernels.md"
 "client/explanation/which-are-the-supported-architectures.md" "client/reference/platform/which-are-the-supported-architectures.md"

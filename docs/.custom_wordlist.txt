@@ -191,7 +191,7 @@ Livepatches
 auditability
 bootloader
 CAs
-[Dd]eregister(s|ing)?
+[Dd]eregist(er(s|ing)?|ration)
 manpages
 [Mm]isconfiguring
 Netlink
