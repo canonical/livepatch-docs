@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Pre-deployment checklist, initial secure configuration, hardening guidelines, operational best practices, and steps to reset the Livepatch Client."
+    description: "How to harden and securely operate the Livepatch Client, including the pre-deployment checklist, initial secure configuration, operational best practices, and resetting to defaults."
 ---
 
 

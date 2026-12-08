@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Manually trigger, schedule, postpone, and verify security updates for both the Livepatch Client snap and live kernel patches."
+    description: "How to manually trigger, schedule, postpone, and verify security updates for both the Livepatch Client snap and live kernel patches."
 ---
 
 (client-how-to-guides-get-security-updates)=

@@ -1,7 +1,6 @@
 ---
 myst:
-  html_meta:
-    description: "Configure, inspect, forward, and alert on Livepatch Client security and application logs, including opt-out behavior and risks."
+  html_meta:    description: "How to configure, inspect, forward, and alert on Livepatch Client security and application logs, including opt-out behavior and risks."
 ---
 
 (client-how-to-guides-configure-logging-and-monitoring)=

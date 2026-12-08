@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Identify, protect, and manage local data at rest stored by the Livepatch Client, including file permissions, encryption guidance, and data export."
+    description: "How to identify, protect, and manage local data at rest stored by the Livepatch Client, including file permissions, encryption guidance, and data export."
 ---
 
 (client-how-to-guides-manage-data-at-rest)=

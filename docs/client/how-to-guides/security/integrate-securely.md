@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Integrate the Livepatch Client securely with on-premises servers, proxies, cloud-init, and consumer snaps while minimizing network and system interference."
+    description: "How to integrate the Livepatch Client securely with on-premises servers, proxies, cloud-init, and consumer snaps while minimizing network and system interference."
 ---
 
 (client-how-to-guides-integrate-securely)=

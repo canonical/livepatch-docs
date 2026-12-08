@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Manage Livepatch Client authentication and tokens, including Ubuntu Pro resource tokens, standalone auth tokens, machine tokens, rotation, and token hygiene."
+    description: "How to manage Livepatch Client authentication and tokens, including Ubuntu Pro resource tokens, standalone auth tokens, machine tokens, rotation, and token hygiene."
 ---
 
 (client-how-to-guides-manage-authentication)=

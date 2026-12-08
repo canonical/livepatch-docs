@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Operate and decommission the client securely, and report vulnerabilities."
+    description: "Secure, harden, and manage the Livepatch Client."
 ---
 
 
@@ -9,7 +9,7 @@ myst:
 
 # Security
 
-Operate and decommission the client securely, and report vulnerabilities.
+Secure, harden, and manage the Livepatch Client.
 
 ## In this section
 
