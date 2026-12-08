@@ -34,6 +34,7 @@ Before enabling the Livepatch Client on a machine, verify the following:
 
    ```shell
    sudo pro attach <PRO_TOKEN>
+   sudo pro enable livepatch
    ```
 
    Or, for standalone/on-premises deployments via `canonical-livepatch enable`:

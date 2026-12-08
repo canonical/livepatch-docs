@@ -1,12 +1,12 @@
 ---
 myst:
   html_meta:
-    description: "Reference listing the system information transmitted by the Livepatch Client to Canonical during periodic patch status checks."
+    description: "Reference listing the system information transmitted by the Livepatch Client to the configured Livepatch Server during periodic patch status checks."
 ---
 
 (client-reference-data-sent-to-canonical)=
 
-# Data sent to Canonical
+# Data sent by the Livepatch Client
 
 The Livepatch Client sends periodic status requests to the configured Livepatch Server (Canonical's hosted service by default, or an on-premises server) to check for new patches. These requests are sent at a configurable interval (`check-interval`, every 60 minutes by default) and include the following information:
 

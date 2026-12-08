@@ -12,15 +12,10 @@ The Livepatch Client authenticates with the Livepatch Server using either an Ubu
 
 ## Enable with Ubuntu Pro (recommended for hosted Livepatch)
 
-On machines attached to Ubuntu Pro, the Ubuntu Pro client obtains a resource token from `contracts.canonical.com` and enables Livepatch automatically:
+On machines attached to Ubuntu Pro, the Ubuntu Pro client obtains a resource token from `contracts.canonical.com`. Attach the machine, then enable Livepatch, if it is not auto-enabled by the pro client:
 
 ```shell
 sudo pro attach <PRO_TOKEN>
-```
-
-If already attached, enable Livepatch with:
-
-```shell
 sudo pro enable livepatch
 ```
 

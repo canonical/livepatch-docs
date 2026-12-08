@@ -13,7 +13,7 @@ Network requirements, firewall configurations, and data sent by the Livepatch Cl
 ## In this section
 
 - [Firewall configuration](/client/reference/networking/network-requirements.md) — Hostnames and ports the Livepatch Client requires for outbound connectivity.
-- [Data sent to Canonical](/client/reference/networking/data-sent.md) — Information included in the client's periodic patch status requests.
+- [Data sent by the Livepatch Client](/client/reference/networking/data-sent.md) — Information included in the client's periodic patch status requests.
 
 ```{toctree}
 :titlesonly:
@@ -21,5 +21,5 @@ Network requirements, firewall configurations, and data sent by the Livepatch Cl
 :hidden:
 
 Firewall configuration <network-requirements.md>
-Data sent to Canonical <data-sent.md>
+Data sent by the Livepatch Client <data-sent.md>
 ```
