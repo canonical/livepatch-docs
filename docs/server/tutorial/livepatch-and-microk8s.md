@@ -20,9 +20,9 @@ Before starting this tutorial, you'll need the following tools and resources.
 
 ### Ubuntu Pro token
 
-Livepatch on-prem requires a subscription token to authorise the on-prem instance to pull patch information from the upstream Livepatch service hosted by Canonical.
+Livepatch on-prem requires a paid [Ubuntu Pro](https://ubuntu.com/pro) token with the `livepatch-onprem` entitlement to authorise the on-prem instance to pull patch information from the upstream Livepatch service hosted by Canonical. Personal (free) Ubuntu Pro tokens don't include this entitlement, so they can't be used to complete this tutorial.
 
-If you already have an Ubuntu Pro account, copy your token from the [Ubuntu Pro dashboard](https://ubuntu.com/pro/dashboard). If you don't have an account, sign up for a [free personal Ubuntu Pro account](https://ubuntu.com/pro), then copy your token.
+Copy your token from the [Ubuntu Pro dashboard](https://ubuntu.com/pro/dashboard).
 
 ### Multipass (optional)
 
