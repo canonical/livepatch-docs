@@ -39,7 +39,7 @@ Ensuring secure transmission and application of live kernel patches is essential
 - The digital signature for the Livepatch kernel module is verified using asymmetric encryption.
 - Communication with the hosted Canonical Livepatch Server uses TLS.
 
-For more information on how patch security is ensured, see the [Patch security reference](/client/reference/patches/patch-security.md).
+For more information on how patch security is ensured, see [Cryptography and patch security](/client/reference/security/cryptography-and-patch-security.md).
 
 ## Monitoring and blocklisting
 

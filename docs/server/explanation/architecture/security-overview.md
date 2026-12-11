@@ -66,7 +66,7 @@ The Livepatch Server incorporates several mechanisms to ensure the security of i
 - **(Kubernetes charm) Observability integrations**: The charm can send metrics, logs, and dashboards to the Canonical Observability Stack (COS), so that evidence survives the loss of a unit.
 - **(Kubernetes charm) Container health checks**: The charm configures a Pebble HTTP health check against the `/debug/info` endpoint, running every 60 seconds, to detect and recover from service failures.
 - **(snap) Strict snap confinement**: The snap package uses `strict` confinement, restricting the server to only the `network` and `network-bind` interfaces. This limits the impact of a potential compromise by preventing access to the host system beyond network operations.
-- **Patch integrity**: Clients verify each patch's SHA-256 checksum and Canonical's signature on the kernel module before applying it, so tampered patch files are rejected. See {ref}`Patch security <client-reference-patch-security>`.
+- **Patch integrity**: Clients verify each patch's SHA-256 checksum and Canonical's signature on the kernel module before applying it, so tampered patch files are rejected. See {ref}`Cryptography and patch security <client-reference-patch-security>`.
 
 TLS termination, backend TLS, firewall rules, and management access controls require operator configuration. See the {ref}`hardening guide <server-how-to-guides-harden-your-livepatch-server-deployment>`.
 
