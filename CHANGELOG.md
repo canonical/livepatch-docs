@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added an explanation of how kernel upgrade recommendations work.
 - Added an explanation of how the Livepatch Client removes the pending reboot notice after a kernel update, and the effect on other tools.
 - Added a how-to guide for migrating to the new Livepatch Server machine charm.
-- Added Livepatch Server release notes through version 2.6.0.
+- Added Livepatch Server release notes through version 2.7.2, with Charmhub links for both deployments.
 - Added patch storage guides for Google Cloud Storage, Azure Blob Storage, IBM Cloud Object Storage, Oracle Cloud Infrastructure Object Storage, and OpenStack Swift, plus a guide for migrating between file-based storage backends.
 - Added an offline patch distribution guide covering the patch downloader and patch uploader tools.
 - Added security guides for server updates and support, secure configuration and resets, service integrations, and data-at-rest management.
@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added redirects for legacy supported-kernel, on-premises, and live patching explanation URLs.
 - Excluded generated documentation build files from Markdown linting.
 - Corrected the `server.concurrency-limit` and `server.burst-limit` descriptions and defaults (200/500 for snap, 1000/1000 for charm deployments) in the server configuration reference and hardening guide, and added snap commands for setting them.
+- Corrected the airgapped Livepatch on-prem tutorials (Snap and MicroK8s) and the regular Livepatch on-prem tutorials (LXD and MicroK8s) to require a paid Ubuntu Pro token with the `livepatch-onprem` entitlement, as personal tokens do not include it.
 
 ## [1.0.0] - 2026-06-18
 
