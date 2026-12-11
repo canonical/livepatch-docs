@@ -29,9 +29,9 @@ Before starting this tutorial, you'll need the following tools and resources.
 
 ### Ubuntu Pro token
 
-You'll need an [Ubuntu Pro token](https://ubuntu.com/pro). Ubuntu Pro is free for up to five machines.
+You'll need a paid [Ubuntu Pro](https://ubuntu.com/pro) token that has the `livepatch-onprem` entitlement. Personal (free) Ubuntu Pro tokens don't include this entitlement, so they can't be used to complete this tutorial.
 
-If you already have an Ubuntu Pro account, copy your token from the [Ubuntu Pro dashboard](https://ubuntu.com/pro/dashboard). If you don't have an account, sign up for a [free personal Ubuntu Pro account](https://ubuntu.com/pro), then copy your token.
+Copy the token from the [Ubuntu Pro dashboard](https://ubuntu.com/pro/dashboard).
 
 ### Multipass
 
