@@ -13,7 +13,7 @@ Livepatch can defer new patches to give you time to test them before rolling the
 - **Patch delay (`patch-delay`)** is a rolling window. Each patch becomes eligible once the configured duration has passed since its release to stable. A 24-hour delay gives you a day to test each release without having to change the setting.
 - **Patch cut-off date (`cutoff-date`)** is a fixed limit. Patches released after the configured date remain ineligible for application until you move or clear the date. Patches released on or before that date can still be applied.
 
-The use of these settings is recommended only for groups of systems that require a high level of uniformity and synchronized updates. Delaying the application of high and critical security patches leaves the exploit window of a known vulnerability open until the patch is applied.
+The use of these settings is recommended only for groups of systems that require a high level of reproducibility and synchronized updates. Delaying the application of high and critical security patches leaves the exploit window of a known vulnerability open until the patch is applied.
 
 To configure either setting, see [Control when live patches are applied](/client/how-to-guides/configuration/control-when-live-patches-are-applied.md).
 

@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Configure the client, proxies, cloud-init, and patch timing."
+    description: "Configure the client, proxies, cloud-init, and patch application timing."
 ---
 
 
@@ -9,7 +9,7 @@ myst:
 
 # Configuration
 
-Configure the client, proxies, cloud-init, and patch timing.
+Configure the client, proxies, cloud-init, and patch application timing.
 
 ## In this section
 

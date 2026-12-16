@@ -29,12 +29,12 @@ The diagram illustrates the logical security contexts and trust boundaries of th
 - **Snap filesystem (`$SNAP_COMMON` and `$SNAP_DATA`)**: Stores the machine token, client ID, client state, configuration, downloaded patch payloads, and security logs.
 - **Linux kernel**: Receives verified `.ko` Livepatch modules from the daemon. The daemon also monitors kernel state via `sysfs`, Netlink, `/proc/modules`, and `/dev/kmsg`.
 - **Consumer snap**: An optional external snap that reads the `machine-token` via a read-only snap content interface (`machine-token` slot).
-- **Livepatch Server**: Either Canonical's hosted service (`https://livepatch.canonical.com`) or an operator-managed on-premises Livepatch Server. Provides patch metadata, CVE information, and kernel upgrade recommendations, and receives status reports and patch pings.
-- **Patch storage host**: Serves signed `.tar.bz2` patch archives containing the `.ko` Livepatch kernel module and metadata.
+- **Livepatch Server**: Either Canonical's hosted service (`https://livepatch.canonical.com`) or an operator-managed [on-premises Livepatch Server](/server/index.md). Provides patch metadata, CVE information, and kernel upgrade recommendations, and receives status reports and patch pings.
+- **Patch storage host**: Serves `.tar.bz2` patch archives containing the Canonical-signed `.ko` Livepatch kernel module and metadata. The client verifies each archive's integrity by SHA-256 checksum.
 
 ### Trust boundaries
 
-- **Host OS to snap**: Snap hooks run confined during lifecycle events and write only the host files allowed by their `system-files` plugs. The host-side scripts they install run unconfined on the host. Host OS files (`grub.cfg`, `dpkg` status) are read through scoped `system-files` plugs.
+- **Host OS to snap**: Confined snap hooks run during lifecycle events and write only the host files allowed by their `system-files` plugs. The host-side scripts they install run unconfined on the host. Host OS files (`grub.cfg`, `dpkg` status) are read through scoped `system-files` plugs.
 - **Normal user to daemon**: Unprivileged users communicate with `canonical-livepatchd` over the public Unix socket (`$SNAP_DATA/livepatchd.sock`, mode `0666`). This boundary exposes only read-only endpoints (`GET /status`, `GET /enable`, `GET /config`).
 - **Root user to daemon**: Privileged administrative commands communicate over the private Unix socket (`$SNAP_DATA/livepatchd-priv.sock`, mode `0600`), restricting state-changing operations and secret retrieval to `root`.
 - **Daemon to Linux kernel**: Applying a livepatch crosses from userspace into kernel space using the `kernel-module-control` snap interface. All patches are cryptographically verified before loading.
