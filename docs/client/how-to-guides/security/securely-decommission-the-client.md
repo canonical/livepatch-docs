@@ -13,21 +13,21 @@ The `canonical-livepatch` snap holds authentication credentials, configuration, 
 
 ## Deregister and disable the client
 
-Before removing the snap, disable the client so it deregisters from the server and deletes local credentials:
+Before removing the snap, disable the client so it deregisters from the server and deletes local credentials. Run only one of the following commands, depending on how Livepatch was enabled:
 
-- **Ubuntu Pro deployments**:
+- **Livepatch enabled through Ubuntu Pro** (`pro enable livepatch`, or `pro status` lists Livepatch as `enabled`): run `pro disable livepatch`. This runs `canonical-livepatch disable` and also marks Livepatch as disabled in Ubuntu Pro, so the two stay in sync.
 
   ```shell
   sudo pro disable livepatch
   ```
 
-- **Standalone or on-premises deployments**:
+- **Livepatch enabled with a standalone or on-premises authorization token**: run `canonical-livepatch disable` directly.
 
   ```shell
   sudo canonical-livepatch disable
   ```
 
-Running `disable` deletes the local `machine-token`, client ID, and client info, and deregisters non-resource tokens from the Livepatch Server. Configuration, downloaded payloads, and logs remain until the snap is removed. If your deployment uses an on-premises Livepatch Server, also revoke or clean up the machine's registration on the server if required by your retention policy.
+Both commands disable the client, but neither removes the snap. The disable step deletes the local `machine-token`, client ID, and client info, and deregisters non-resource tokens from the Livepatch Server. Configuration, downloaded payloads, and logs remain until the snap is removed. If your deployment uses an on-premises Livepatch Server, also revoke or clean up the machine's registration on the server if required by your retention policy.
 
 Already-applied livepatch kernel modules remain loaded in the running kernel until the system reboots; manually unloading livepatch modules is not recommended. Reboot the machine when convenient to clear them.
 

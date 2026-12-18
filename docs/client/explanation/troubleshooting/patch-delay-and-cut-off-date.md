@@ -19,11 +19,16 @@ To configure either setting, see [Control when live patches are applied](/client
 
 ## Availability
 
-Both settings require a paid Ubuntu Pro subscription on Canonical's hosted Livepatch service. They are also available with an on-premises Livepatch Server.
+Both settings require a paid Ubuntu Pro subscription on Canonical's hosted Livepatch service. They are also available with an on-premises Livepatch Server, which requires Livepatch Client version 11.1.1 or later.
+
+The settings were introduced in the following Livepatch Client versions:
+
+- `cutoff-date`: 10.11.0 or later.
+- `patch-delay`: 10.11.0 or later.
 
 ## Excluded CVE fixes
 
-When the server reports which settings blocked newer patches and which fixes were excluded, `canonical-livepatch status --verbose` shows a `KERNEL PATCHES BLOCKED` warning. It names the blocking settings and lists the excluded CVEs with their related Livepatch Security Notices (LSNs) and publication times, when available.
+Livepatch Client version 10.15.0 or later is required to see excluded CVE fixes. When the server reports which settings blocked newer patches and which fixes were excluded, `canonical-livepatch status --verbose` shows a `KERNEL PATCHES BLOCKED` warning. It names the blocking settings and lists the excluded CVEs with their related Livepatch Security Notices (LSNs) and publication times, when available.
 
 Example output when `cutoff-date` blocks newer patches:
 

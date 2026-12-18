@@ -24,10 +24,16 @@ sudo snap refresh canonical-livepatch --channel=latest/stable
 
 You can schedule or postpone snap refreshes using `snapd` refresh controls:
 
-- Hold updates temporarily or indefinitely:
+- Hold updates temporarily, for example for 24 hours:
 
   ```shell
   sudo snap refresh --hold=24h canonical-livepatch
+  ```
+
+- Hold updates indefinitely:
+
+  ```shell
+  sudo snap refresh --hold canonical-livepatch
   ```
 
 - Resume automatic updates:

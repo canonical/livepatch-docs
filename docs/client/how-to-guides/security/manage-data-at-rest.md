@@ -33,4 +33,4 @@ The `0644` permissions on `$SNAP_COMMON/config` and status files, as well as the
 
 ## Export or migrate data
 
-The Livepatch Client stores machine-specific operational state, tokens, and cached patches rather than portable user data; data export and migration are not applicable. To back up or replicate client settings across machines, export the configuration with `canonical-livepatch config` (excluding any sensitive proxy values) and re-enable the client on the target host.
+The Livepatch Client stores machine-specific operational state, tokens, and cached patches rather than portable user data, so data export and migration are not applicable. Configuration options can be migrated: to back up or replicate client configuration settings across machines, export the configuration with `canonical-livepatch config` (excluding any sensitive proxy values) and re-enable the client on the target host.

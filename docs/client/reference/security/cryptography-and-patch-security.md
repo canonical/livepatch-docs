@@ -68,15 +68,15 @@ See [Livepatch Client configuration options](/client/reference/platform/configur
 
 ## Packages providing cryptographic functionality
 
-The Livepatch Client is statically compiled using the following Go packages:
+The Livepatch Client statically links the following Go packages:
 
-- **Go standard library** (compiled into the snap binary):
+- **Go standard library** (statically linked into the snap binary):
   - [`crypto/sha256`](https://pkg.go.dev/crypto/sha256) : SHA-256 patch integrity hashing
   - [`crypto/tls`](https://pkg.go.dev/crypto/tls) : TLS 1.2+ client transport
   - [`crypto/x509`](https://pkg.go.dev/crypto/x509) : X.509 certificate parsing and chain verification
   - [`encoding/pem`](https://pkg.go.dev/encoding/pem) : Decoding PEM-encoded certificates
 - **External Go module**:
-  - [`github.com/smallstep/pkcs7`](https://github.com/smallstep/pkcs7) (from the Go module ecosystem, vendored/built into the snap) : Parsing and verifying PKCS#7 kernel module signatures
+  - [`github.com/smallstep/pkcs7`](https://github.com/smallstep/pkcs7) (from the Go module ecosystem, statically linked into the snap binary) : Parsing and verifying PKCS#7 kernel module signatures
 
 ## Encrypting data at rest
 

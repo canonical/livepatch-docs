@@ -51,7 +51,7 @@ sudo canonical-livepatch config cutoff-date=""
 sudo canonical-livepatch config patch-delay --format yaml
 ```
 
-An empty value means no delay is configured.
+The default is `0`, which means no delay is configured. The command shows an empty value in this case.
 
 ## Enable or disable the patch delay
 
@@ -65,7 +65,7 @@ The delay starts when a patch is released to stable. After the delay ends, the c
 
 Use a whole number followed by one unit: `s` (seconds), `m` (minutes), `h` (hours), `d` (days), or `w` (weeks).
 
-To clear the delay, run:
+To reset the delay to its default of `0`, run:
 
 ```bash
 sudo canonical-livepatch config patch-delay=""
