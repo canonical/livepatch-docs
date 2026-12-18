@@ -5,11 +5,10 @@
 # Important: The last match takes precedence.
 
 # Development reviewers
-# Adjust this once we establish a Sphinx development team.
-* @akcano @dwilding @medubelko @minaelee @rkratky @SecondSkoll @tang-mm
+* @danieltoader-canonical @trollLemon @PrinsonF77 @axqd-canon @MaryannGitonga
 
-# Changes to CODEOWNERS must be reviewed by admins
-/.github/CODEOWNERS @SecondSkoll
+# Changes to CODEOWNERS must be reviewed by commercial-systems-admins
+/.github/CODEOWNERS @canonical/commercial-systems-admins
 
 # Doc reviewers
-# /docs/
+/docs/ @danieltoader-canonical @trollLemon @PrinsonF77 @axqd-canon @MaryannGitonga
