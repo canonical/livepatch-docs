@@ -81,7 +81,7 @@ sudo snap refresh canonical-livepatch --channel=latest/stable
 ## Protect tokens, configuration, and privileged access
 
 - **Restrict `root` access**: Only `root` can modify configuration, trigger `enable`/`disable`/`refresh`, read `$SNAP_COMMON/livepatch-token/machine-token` (`0600`), or run `sudo canonical-livepatch status --show-secrets`.
-- **Do not put credentials in proxy URLs**: By design, `$SNAP_COMMON/config`, status files (`0644`), and the public Unix socket (`$SNAP_DATA/livepatchd.sock`, `0666`) are readable by non-root local users so they can check Livepatch status and non-secret configuration. Never embed usernames or passwords in `http-proxy` or `https-proxy` URLs on multi-user systems.
+- **Do not put credentials in proxy URLs**: Any local user can run `canonical-livepatch config` and `canonical-livepatch status` without `sudo`, because the public Unix socket (`$SNAP_DATA/livepatchd.sock`, `0666`) and the status file (`0644`) are accessible to non-root users. This includes the `http-proxy` and `https-proxy` values. Never embed usernames or passwords in those URLs on multi-user systems.
 - **Protect attach tokens**: Avoid leaving attach tokens in shell history (`HISTCONTROL=ignorespace` or non-interactive provisioning) and restrict access to cloud-init user-data containing tokens.
 - **Encrypt data at rest**: The client does not encrypt `$SNAP_COMMON` or `$SNAP_DATA`. Use host-level full-disk encryption (such as LUKS).
 

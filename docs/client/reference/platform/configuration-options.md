@@ -12,8 +12,8 @@ The following configuration options are available for the Livepatch Client. See 
 
 | Key | Data type | Description | Default value | Security impact |
 | --- | --------- | ----------- | ------------- | --------------- |
-| `http-proxy` | string | Value passed as `HTTP_PROXY`. Overrides `/etc/environment`. | Empty | Stored in `$SNAP_COMMON/config` (mode `0644`); avoid embedding credentials in proxy URLs. |
-| `https-proxy` | string | Value passed as `HTTPS_PROXY`. Overrides `/etc/environment`. | Empty | Stored in `$SNAP_COMMON/config` (mode `0644`); avoid embedding credentials in proxy URLs. |
+| `http-proxy` | string | Value passed as `HTTP_PROXY`. Overrides `/etc/environment`. | Empty | Visible to local users through the public socket (`canonical-livepatch config`); avoid embedding credentials in proxy URLs. |
+| `https-proxy` | string | Value passed as `HTTPS_PROXY`. Overrides `/etc/environment`. | Empty | Visible to local users through the public socket (`canonical-livepatch config`); avoid embedding credentials in proxy URLs. |
 | `no-proxy` | string | Value passed as `NO_PROXY`. Overrides `/etc/environment`. | Empty | Controls which hosts bypass configured proxies. |
 | `remote-server` | string | URL of the Livepatch Server. | `https://livepatch.canonical.com` | Using an `http://` URL for an on-premises server disables TLS encryption in transit. |
 | `ca-certs` | string | Custom CA root certificates encoded as PEM. | Empty | Adds trusted root CAs to the client's TLS verification pool for server and proxy connections. |

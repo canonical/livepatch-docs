@@ -18,18 +18,18 @@ The client stores its operational files under `$SNAP_COMMON` (`/var/snap/canonic
 | --- | --- | --- | --- |
 | Machine token | `$SNAP_COMMON/livepatch-token/machine-token` | `0600` (dir `0700`) | Client authentication credential |
 | Security logs | `$SNAP_COMMON/logs` | `0600` | Structured JSON security event log |
-| Configuration and status | `$SNAP_COMMON/config` and `$SNAP_DATA/status` | `0644` | Client configuration and cached patch status |
-| Client state and payloads | `$SNAP_COMMON`, `$SNAP_DATA` | `0600` (`umask 077`) | Client ID, client info, directives, and downloaded `.tar.bz2` patches |
+| Patch status | `$SNAP_DATA/status` | `0644` | Cached patch status for local users |
 | Public Unix socket | `$SNAP_DATA/livepatchd.sock` | `0666` | Read-only status and config queries for local users |
 | Private Unix socket | `$SNAP_DATA/livepatchd-priv.sock` | `0600` | Privileged administrative operations (`root` only) |
+| Configuration, client state, and patch payloads | `$SNAP_COMMON/config`, `$SNAP_COMMON/payload/`, and the state files in `$SNAP_COMMON` and `$SNAP_DATA` | `0600` | Client configuration, client ID and information, server directives, cached CVE data, timestamps, and the extracted patch payload |
 
-The `0644` permissions on `$SNAP_COMMON/config` and status files, as well as the `0666` permissions on `livepatchd.sock`, are intentional so unprivileged local users can inspect Livepatch status and non-secret configuration.
+The `0644` permissions on `$SNAP_DATA/status` and the `0666` permissions on `livepatchd.sock` are intentional so unprivileged local users can inspect Livepatch status and non-secret configuration.
 
 ## Protect stored data
 
 - **Enable host disk encryption**: Use full-disk encryption (such as LUKS) on hosts running the Livepatch Client to protect `$SNAP_COMMON` and `$SNAP_DATA` at rest.
 - **Restrict `root` access**: Only `root` can read `machine-token` and security logs or invoke privileged operations on `livepatchd-priv.sock`.
-- **Keep secrets out of configuration**: Because `$SNAP_COMMON/config` is world-readable (`0644`), never store credentials in `http-proxy` or `https-proxy` URLs.
+- **Keep secrets out of configuration**: Because the configuration is stored in plain text and unprivileged users can view it with `canonical-livepatch config`, never store credentials in `http-proxy` or `https-proxy` URLs.
 
 ## Export or migrate data
 

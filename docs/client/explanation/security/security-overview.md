@@ -84,7 +84,7 @@ The Livepatch Client stores the following data locally on the host:
 
 - **Credentials**: Machine token (`$SNAP_COMMON/livepatch-token/machine-token`, mode `0600`, inside a `0700` directory).
 - **Security logs**: Structured JSON events (`$SNAP_COMMON/logs`, mode `0600`).
-- **Configuration and status**: `$SNAP_COMMON/config` and status files (mode `0644`, readable by local users by design).
+- **Configuration and status**: The status file (mode `0644`) and the configuration, served through the public socket, are readable by local users by design. The `$SNAP_COMMON/config` file itself is `0600` and only readable by root.
 - **Client state and payloads**: Client ID, client info, server directives, and downloaded patch archives under `$SNAP_COMMON` and `$SNAP_DATA`.
 
 During periodic check-ins, the client sends system metadata, kernel/patch status, and a unique machine identifier to the configured Livepatch Server. See [Data sent by the Livepatch Client](/client/reference/networking/data-sent.md) for the complete list.
