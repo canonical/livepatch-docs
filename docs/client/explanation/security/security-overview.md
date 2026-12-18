@@ -16,7 +16,12 @@ This document explains the security architecture, built-in protections, default 
 
 The Livepatch Client is distributed as a strictly confined snap (`canonical-livepatch`) consisting of a privileged background daemon (`canonical-livepatchd`) and a command-line interface (`canonical-livepatch`).
 
-![Livepatch Client security architecture showing trust boundaries across the host OS, unprivileged user CLI, privileged snap daemon and filesystem, kernel space, external consumer snap, Livepatch Server, and patch storage.](/_static/images/client-security-architecture.svg)
+```{figure} /_static/images/client-security-architecture.svg
+:alt: Livepatch Client security architecture showing trust boundaries across the host OS, unprivileged user CLI, privileged snap daemon and filesystem, kernel space, external consumer snap, Livepatch Server, and patch storage.
+:width: 100%
+
+The Livepatch Client security architecture. Select the diagram to open it at full size.
+```
 
 The diagram illustrates the logical security contexts and trust boundaries of the Livepatch Client.
 

@@ -35,7 +35,7 @@ This check is mandatory and cannot be disabled.
 
 Patch files are distributed as tarballs containing metadata and a Linux kernel module (`.ko` file). The kernel module modifies the running kernel to patch high and critical vulnerabilities.
 
-All kernel modules are signed by Canonical to verify their authenticity using asymmetric encryption:
+All kernel modules are signed by Canonical to verify their authenticity using digital signatures based on asymmetric cryptography:
 
 - **Signature format**: Appended PKCS#7 signature
 - **Signature algorithm and key length**: SHA-512 with 4096-bit RSA (`sha512WithRSAEncryption`)
