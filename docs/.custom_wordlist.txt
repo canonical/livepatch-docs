@@ -188,3 +188,11 @@ YouTube
 yq
 Severities
 Livepatches
+auditability
+bootloader
+CAs
+[Dd]eregist(er(s|ing)?|ration)
+manpages
+[Mm]isconfiguring
+Netlink
+userspace

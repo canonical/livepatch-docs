@@ -14,7 +14,7 @@ This section provides technical reference information for the Livepatch Client.
 
 - [Platform](/client/reference/platform/index.md) — Supported kernels, architectures, and client configuration options.
 - [Networking](/client/reference/networking/index.md) — Network requirements, firewall rules, and data sent during patch checks.
-- [Patches](/client/reference/patches/index.md) — How patches are verified, signed, and installed, and the cryptographic mechanisms that secure them.
+- [Security](/client/reference/security/index.md) — Cryptographic mechanisms, patch verification, digital signatures, and transport security.
 - [Releases](/release-notes/client/index.md) — Release notes for the Livepatch Client.
 
 ```{toctree}
@@ -24,6 +24,6 @@ This section provides technical reference information for the Livepatch Client.
 
 Platform <platform/index.md>
 Networking <networking/index.md>
-Patches <patches/index.md>
+Security <security/index.md>
 Releases <../../release-notes/client/index.md>
 ```

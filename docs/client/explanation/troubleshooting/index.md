@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Diagnose and understand common Livepatch Client issues including unsupported kernels, missing patches, reboots, service access, and patch cut-off dates."
+    description: "Diagnose and understand common Livepatch Client issues including unsupported kernels, missing patches, reboots, service access, patch delays, and cut-off dates."
 ---
 
 (client-explanation-troubleshooting)=
@@ -19,5 +19,5 @@ Service access problems <service-access-problem.md>
 Missing patches <why-are-there-missing-patches.md>
 Unpatchable problems <what-happens-when-a-problem-cannot-be-patched.md>
 When to reboot <do-i-need-to-reboot.md>
-Patch cut-off date <what-is-patch-cut-off-date.md>
+Patch delay and cut-off date <patch-delay-and-cut-off-date.md>
 ```

@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a logging schema reference covering structured log fields and security-event identifiers.
 - Added a server security architecture diagram.
 - Added the Canonical cookie consent banner, so the "Manage your tracker settings" footer link opens the tracker settings.
+- Added Livepatch Client security guides for managing authentication, managing data at rest, configuring logging and monitoring, getting security updates, and integrating securely.
+- Added a Livepatch Client logging schema reference.
+- Added a Livepatch Client cryptography and patch security reference, with a new Security reference section.
+- Added a Livepatch Client security architecture diagram.
+- Added a how-to guide for controlling when live patches are applied, using patch delay and cut-off date.
+- Added an explanation of patch delay and the patch cut-off date.
 
 ### Changed
 
@@ -40,6 +46,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hid the cookie manager and navigaion close elements and block external requests in pa11y accessibility checks.
 - Reorganised the home page by topic (deployment, architecture, features, integrations, security, lifecycle management, and network-restricted environments) and added a project and community section.
 - Moved the home page content from `README.md` into `docs/index.md` and replaced `README.md` with a short repository overview.
+- Added a "Security impact" column to the Livepatch Client configuration options reference.
+- Documented the `tls-patch-download` default as `true` (it was `false`).
+- Expanded the Livepatch Client security overview, security lifecycle, secure configuration and operation, and secure decommissioning documentation.
+- Expanded the Livepatch Client data-sent reference.
+- Updated the client vulnerability reporting guidance.
+- Moved the patch security reference to the new Security reference section and merged the patch cut-off date pages into the new patch delay and cut-off date pages.
 
 ### Fixed
 
@@ -49,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Excluded generated documentation build files from Markdown linting.
 - Corrected the `server.concurrency-limit` and `server.burst-limit` descriptions and defaults (200/500 for snap, 1000/1000 for charm deployments) in the server configuration reference and hardening guide, and added snap commands for setting them.
 - Corrected the airgapped Livepatch on-prem tutorials (Snap and MicroK8s) and the regular Livepatch on-prem tutorials (LXD and MicroK8s) to require a paid Ubuntu Pro token with the `livepatch-onprem` entitlement, as personal tokens do not include it.
+- Added redirects for the moved patch security and patch cut-off date pages.
 
 ## [1.0.0] - 2026-06-18
 
